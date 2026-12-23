@@ -1,0 +1,13 @@
+{
+  "name": "aniversario-tete",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check js/guestbook.js && node --check api/messages.js && node --check api/_lib/firebaseAdmin.js && node --check api/_lib/messages.js && node --check api/_lib/security.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.0"
+  }
+}
