@@ -80,7 +80,7 @@ form.addEventListener("submit", async (event) => {
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "Não foi possível enviar sua cartinha.");
 
-    messages = [result.message, ...messages.filter((message) => message.id !== result.message.id)].slice(0, 40);
+    messages = [result.message, ...messages.filter((message) => message.id !== result.message.id)];
     renderMessages();
     loading.hidden = true;
     form.reset();

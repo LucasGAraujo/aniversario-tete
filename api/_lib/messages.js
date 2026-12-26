@@ -1,6 +1,28 @@
 const MAX_NAME_LENGTH = 40;
 const MAX_MESSAGE_LENGTH = 400;
 
+export async function listGuestbookMessages(collection) {
+  const snapshot = await collection.get();
+  return snapshot.docs.flatMap((document) => {
+    const data = document.data();
+    if (typeof data.name !== "string" || typeof data.message !== "string") return [];
+    const value = typeof data.createdAt?.toDate === "function"
+      ? data.createdAt.toDate()
+      : data.createdAt;
+    const date = value instanceof Date ? value : typeof value === "string" ? new Date(value) : null;
+    return [{
+      id: document.id,
+      name: data.name,
+      message: data.message,
+      createdAt: date && !Number.isNaN(date.getTime()) ? date.toISOString() : null,
+    }];
+  }).sort((a, b) => {
+    if (a.createdAt === null) return b.createdAt === null ? 0 : 1;
+    if (b.createdAt === null) return -1;
+    return b.createdAt.localeCompare(a.createdAt);
+  });
+}
+
 export function validateGuestbookMessage(input) {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     return { error: "Confira os dados da cartinha e tente novamente." };

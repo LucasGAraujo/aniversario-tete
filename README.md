@@ -10,7 +10,7 @@ As fotos ficam em `imagem/` e suas legendas estão na seção `galeria` de `inde
 
 - A configuração do app Web em `../frella-confirma-presenca/js/config.js` identifica o projeto `confirmacao-presenca-847a3`.
 - O navegador envia e lê recados pela rota `/api/messages`; o Firestore é acessado apenas com Firebase Admin no servidor.
-- O mural usa a coleção `birthdayMessages` e guarda somente nome, mensagem e data. Os dados enviados são públicos, publicados imediatamente e limitados aos 40 mais recentes.
+- O mural usa a coleção `birthdayMessages` e guarda somente nome, mensagem e data. Os dados enviados são públicos e publicados imediatamente. O mural mostra todos os recados válidos, inclusive os sem data, que aparecem ao final.
 - A API limita cada IP a 30 mensagens por hora. O IP é usado apenas para esse limite e armazenado como HMAC; não é guardado em cada cartinha.
 - As regras deny-all em `frella-confirma-presenca/firestore.rules` não precisam ser alteradas. A chave privada da conta de serviço não está neste projeto e nunca deve ser adicionada ao código do navegador.
 
